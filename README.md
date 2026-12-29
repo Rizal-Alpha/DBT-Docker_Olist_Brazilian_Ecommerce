@@ -152,8 +152,9 @@ lalu install dengan input di terminal kode berikut:
 ```bash
 docker compose run --rm dbt dbt deps
 ```
-- untuk `.env.example` silahkan dihapus kata `.example` nya lalu isi data didalamnya diambil dari data neon akun-mu
-- untuk `dbt_project/target/`, `dbt_project/dbt_packages/`, `dbt_project/logs/` dikecualikan karena bukan data source melainkan data hasil kompilasi, dependensi eksternal, dan catatan aktivitas lokal yang tidak perlu disimpan di github ini.
+
+- untuk `dbt_project/target/`, `dbt_project/dbt_packages/`, `dbt_project/logs/` dikecualikan karena bukan data source melainkan data hasil kompilasi, dependensi eksternal, dan catatan aktivitas lokal yang tidak perlu disimpan di github ini. 
+- Sedangkan `.env` di masukkan juga ke `.gitignore` karena kredensial di neon ku, jadi silahkan pakai versi neon kalian dengan cara `.env.example` silahkan dihapus kata `.example` nya lalu isi data didalamnya diambil dari data neon akun-mu
 - untuk `compose.yml` karena kita pakai Neon untuk servernya, maka hanya service dbt, tanpa db lokal | kalo ingin ubah nama di image docker, maka tambahkan data `name` dan `image` | pakai  `pull_policy: never` agar tidak pulling lagi dari docker hub
 - untuk `profiles.yml` karena pakai server Neon, maka Wajib pakai `sslmode: require`
 
