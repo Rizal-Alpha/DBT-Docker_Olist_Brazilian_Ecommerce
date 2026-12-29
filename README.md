@@ -131,8 +131,8 @@ tanpa docker, maka di terminal bisa pakai `dbt_init` maka folder terkait akan ot
 - Docker belum punya `dbt` sebelum `Dockerfile` di-build
 - Ketika pakai `dbt init` sering tercipta file `example` yg tidak diperlukan, posisi file juga tidak tidak bisa di-custom (default)
 - Lebih bersih dan rapi
-lalu input di terminal
 
+lalu input di terminal:
 ```bash
 cd ~/assignmentD25_DE16_DBT_Docker_Self-Learning
 mkdir -p profiles dbt_project/models/staging dbt_project/models/marts
@@ -184,11 +184,11 @@ docker compose run --rm dbt dbt parse
 #tidak ikut masuk ke tabel marts.
 docker compose run --rm dbt dbt build 
 #Verifikasi: Di akhir output tertulis Completed successfully dengan ringkasan PASS=... WARN=0 ERROR=0 SKIP=0.
-# Docker baru membuat dan menyalakan container sementara dari service dbt untuk menjalankan perintah tersebut, 
-# lalu menghapusnya lagi begitu proses selesai karena ada flag --rm.
+#karena ada flag --rm, Docker baru membuat dan menyalakan container sementara dari service dbt untuk
+#menjalankan perintah tersebut, lalu menghapusnya lagi begitu proses selesai 
 ```
-ini tangkapan layar jika berhasil
-`dbt build` is successful
+`dbt build` is successful in terminal:
 ![dbt build is successful](dbt_build_done.png)
-output in dbeaver is successful
+
+output in dbeaver is successful:
 ![dbeaver is successful](dbeaver_done.png)
